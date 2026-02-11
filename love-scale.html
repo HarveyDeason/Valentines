@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Scale 💕</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Valentine Proposal Styles */
+        .valentine-proposal {
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+        
+        .valentine-proposal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .proposal-divider {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff4757, transparent);
+            margin: 30px 0;
+            opacity: 0.5;
+        }
+        
+        .proposal-title {
+            color: #ff4757;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.5);
+        }
+        
+        .proposal-buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .proposal-yes-btn {
+            background: linear-gradient(135deg, #2ed573, #1e90ff);
+            border: none;
+            border-radius: 50px;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(46, 213, 115, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .proposal-yes-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(46, 213, 115, 0.6);
+        }
+        
+        .proposal-no-btn {
+            background: linear-gradient(135deg, #ff7675, #fd79a8);
+            border: none;
+            border-radius: 50px;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(255, 118, 117, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .proposal-no-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(255, 118, 117, 0.6);
+        }
+        
+        .proposal-message {
+            text-align: center;
+            animation: slideIn 0.5s ease-out;
+            width: 100%;
+            max-width: 95vw;
+            margin: 0 auto;
+            padding: 15px;
+            box-sizing: border-box;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .proposal-message h2 {
+            color: #ff4757;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            line-height: 1.1;
+            text-align: center;
+            width: 100%;
+            max-width: 90%;
+            word-wrap: break-word;
+        }
+        
+        .proposal-message p {
+            color: #2f3542;
+            font-size: 0.9rem;
+            margin-bottom: 0;
+            line-height: 1.4;
+            text-align: center;
+            width: 100%;
+            max-width: 95%;
+            word-wrap: break-word;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive adjustments for proposal */
+        @media (max-width: 768px) {
+            .proposal-buttons-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .proposal-yes-btn, .proposal-no-btn {
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            .proposal-title {
+                font-size: 1.5rem;
+            }
+            
+            .proposal-message h2 {
+                font-size: 1.5rem;
+            }
+            
+            .proposal-message p {
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .proposal-title {
+                font-size: 1.2rem;
+            }
+            
+            .proposal-yes-btn, .proposal-no-btn {
+                font-size: 1.2rem;
+                padding: 12px 30px;
+            }
+            
+            .proposal-message h2 {
+                font-size: 1.3rem;
+            }
+            
+            .proposal-message p {
+                font-size: 0.8rem;
+            }
+        }
+        
+        /* Bear GIF and Special Message Styles */
+        .bear-gif-container {
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .bear-kiss-gif {
+            max-width: 200px;
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: floatGif 3s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
+        
+        .bear-kiss-gif:hover {
+            transform: scale(1.05);
+        }
+        
+        .special-message {
+            color: #ff4757;
+            font-size: 1.1rem;
+            font-style: italic;
+            margin: 15px 0 10px 0;
+            line-height: 1.4;
+            text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
+        }
+        
+        @keyframes floatGif {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+        
+        /* Responsive adjustments for GIF */
+        @media (max-width: 768px) {
+            .bear-kiss-gif {
+                max-width: 180px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .bear-kiss-gif {
+                max-width: 150px;
+            }
+            
+            .special-message {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="love-scale-body">
+    <div class="container">
+        <div class="hearts-container">
+            <div class="heart">💖</div>
+            <div class="heart">💕</div>
+            <div class="heart">💓</div>
+            <div class="heart">💗</div>
+            <div class="heart">💘</div>
+            <div class="heart">💝</div>
+        </div>
+        
+        <div class="bear-container">
+            <div class="bear-character bear1">🧸</div>
+            <div class="bear-character bear2">🐻</div>
+            <div class="bear-character bear3">🐼</div>
+        </div>
+        
+        <div class="valentine-box">
+            <div class="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body"></div>
+            </div>
+            
+            <h1 class="question" id="loveScaleQuestion">Awwwww! 🥰</h1>
+            <h2 class="sub-question" id="loveScaleSubQuestion">Guess how much I love you? 💕</h2>
+            
+            <div class="love-scale-container">
+                <div class="scale-display">
+                    <div class="heart-count" id="heartCount">❤️</div>
+                    <div class="number-display" id="numberDisplay">1</div>
+                </div>
+                
+                <div class="scale-buttons">
+                    <button class="scale-btn" onclick="updateLove(1)">1</button>
+                    <button class="scale-btn" onclick="updateLove(2)">2</button>
+                    <button class="scale-btn" onclick="updateLove(3)">3</button>
+                    <button class="scale-btn" onclick="updateLove(4)">4</button>
+                    <button class="scale-btn" onclick="updateLove(5)">5</button>
+                    <button class="scale-btn" onclick="updateLove(6)">6</button>
+                    <button class="scale-btn" onclick="updateLove(7)">7</button>
+                    <button class="scale-btn" onclick="updateLove(8)">8</button>
+                    <button class="scale-btn" onclick="updateLove(9)">9</button>
+                    <button class="scale-btn" onclick="updateLove(10)">10</button>
+                </div>
+                
+                <div class="pro-max-section">
+                    <button class="pro-max-btn" onclick="celebrateProMax()">
+                        😏 Pro Max 🤪
+                    </button>
+                    <div class="pro-max-subtext">
+                        Unlock the ultimate level of love! 💫
+                    </div>
+                </div>
+            </div>
+            
+            <div class="final-message" id="finalMessage" style="display: none;">
+                <h3>You're absolutely perfect! 🌟</h3>
+                <p class="love-text">My love for you is infinite, beyond any scale or measure! 💫</p>
+                <div class="infinity-hearts">
+                    <span class="infinity-heart">💕</span>
+                    <span class="infinity-heart">💖</span>
+                    <span class="infinity-heart">💓</span>
+                    <span class="infinity-heart">💗</span>
+                    <span class="infinity-heart">💘</span>
+                    <span class="infinity-heart">💝</span>
+                </div>
+                <p class="creator">Made with infinite love just for you 💕</p>
+            </div>
+            
+            <!-- Valentine Proposal Section -->
+            <div class="valentine-proposal" id="valentineProposal" style="display: none;">
+                <div class="proposal-divider"></div>
+                <h2 class="proposal-title">Now for the real question... 💕</h2>
+                <p class="sub-question">Will you be my valentine? 💕</p>
+                
+                <div class="proposal-buttons-container">
+                    <button id="proposal-yes-btn" class="btn proposal-yes-btn">Yes! 💕</button>
+                    <button id="proposal-no-btn" class="btn proposal-no-btn">No 😕</button>
+                </div>
+                
+                <div class="proposal-message" id="proposalSuccessMsg" style="display: none;">
+                    <h2>Yay! 🥰 I Love you Babyyy! 💕</h2>
+                    <div class="bear-gif-container">
+                        <img src="bear-kiss-bear-kisses.gif" alt="Bear Kisses" class="bear-kiss-gif" onerror="this.onerror=null; this.src='https://media.giphy.com/media/3o7abB06u9bNENogcQ/giphy.gif'; this.alt='Bear Kisses Animation';">
+                    </div>
+                    <p class="special-message">For a very special lady who means alot to me and has been nothing short of a blessing to my life, a true angel. happy valentines my Queen, I love you always 💕</p>
+                    <p class="creator">Made with love by your not so secret admirer🤫 </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="love-scale.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💕</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Captcha Section -->
+    <div class="container captcha-container" id="captcha-container">
+        <div class="hearts-container">
+            <div class="heart">💖</div>
+            <div class="heart">💕</div>
+            <div class="heart">💓</div>
+            <div class="heart">💗</div>
+            <div class="heart">💘</div>
+            <div class="heart">💝</div>
+        </div>
+        
+        <div class="bear-container">
+            <div class="bear-character bear1">🧸</div>
+            <div class="bear-character bear2">🐻</div>
+            <div class="bear-character bear3">🐼</div>
+        </div>
+        
+        <div class="captcha-box">
+            <div class="captcha-header">
+                <h1 class="captcha-title">SECURITY VERIFICATION</h1>
+                <div class="captcha-id">ID: HV-2026-VAL-001</div>
+            </div>
+            
+            <div class="captcha-question-container">
+                <h2 class="captcha-question" id="captcha-question">Who is Harv's favourite woman on the planet?</h2>
+                <div class="captcha-clue" id="captcha-clue"></div>
+            </div>
+            
+            <div class="captcha-input-container">
+                <input type="text" id="captcha-input" placeholder="Enter your response..." class="captcha-input">
+                <button id="captcha-submit" class="captcha-submit-btn">VERIFY</button>
+            </div>
+            
+            <div class="captcha-feedback" id="captcha-feedback"></div>
+            
+            <div class="captcha-footer">
+                <div class="captcha-warning">⚠️ Unauthorized access attempts will be logged</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Valentine Section -->
+    <div class="container main-container" id="main-container" style="display: none;">
+        <div class="hearts-container">
+            <div class="heart">💖</div>
+            <div class="heart">💕</div>
+            <div class="heart">💓</div>
+            <div class="heart">💗</div>
+            <div class="heart">💘</div>
+            <div class="heart">💝</div>
+        </div>
+        
+        <div class="bear-container">
+            <div class="bear-character bear1">🧸</div>
+            <div class="bear-character bear2">🐻</div>
+            <div class="bear-character bear3">🐼</div>
+        </div>
+        
+        <div class="valentine-box">
+            <div class="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body"></div>
+            </div>
+            
+            <h1 class="question">Will you be my valentine? 💌</h1>
+            
+            <div class="buttons-container">
+                <button id="yes-btn" class="btn yes-btn">Yes! 💕</button>
+                <button id="no-btn" class="btn no-btn">No 😕</button>
+            </div>
+            
+            <div class="message" id="success-msg">
+                <h2>Yay! 🥰 See you soon for our date! 💕</h2>
+                <p class="creator">Made with love by your secret admirer</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
